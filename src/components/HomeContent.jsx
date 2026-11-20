@@ -6,6 +6,7 @@ import Navbar from "@/components/Navbar";
 import Carousel from "@/components/Carousel";
 import BookingForm from "@/components/BookingForm";
 import Footer from "@/components/Footer";
+import { BlogFeed } from "@/components/BlogEmbed";
 
 export default function HomeContent() {
   const [selectedService, setSelectedService] = useState("");
@@ -162,6 +163,30 @@ export default function HomeContent() {
                 <span className="stat-number">100%</span>
                 <span className="stat-label">Genuine Spare Parts</span>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Certifyied SEO Blog Section */}
+        <section className="home-blog-section" id="blog" style={{ padding: "80px 0", backgroundColor: "#f8fafc" }}>
+          <div className="container" style={{ maxWidth: "1200px", margin: "0 auto", padding: "0 24px" }}>
+            <div className="section-header" style={{ textAlign: "center", marginBottom: "44px" }}>
+              <span className="subtitle font-bold text-teal">Knowledge & Guides</span>
+              <h2 style={{ fontSize: "2.3rem", fontWeight: "800", color: "#0b192c", margin: "12px 0 16px" }}>
+                Latest Stories & Appliance Care Guides
+              </h2>
+              <p style={{ maxWidth: "700px", margin: "0 auto", color: "#64748b", fontSize: "1.05rem", lineHeight: "1.6" }}>
+                Explore expert maintenance tips, repair insights, and energy-saving guides from Kochi&apos;s trusted home appliance specialists.
+              </p>
+            </div>
+
+            {/* Certifyied SEO Blog Grid */}
+            <BlogFeed projectId="17a41d82-d567-4fa8-a9a7-b1397d471e83" limit={9} />
+
+            <div style={{ textAlign: "center", marginTop: "32px" }}>
+              <Link href="/blog" className="btn btn-secondary btn-lg" style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+                View All Articles &rarr;
+              </Link>
             </div>
           </div>
         </section>

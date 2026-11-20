@@ -1353,3 +1353,36 @@ button, input, select, textarea {
   }
 }
 
+/* Certifyied SEO Blog Styling Harmony */
+.cf-blog-date::before {
+  background: var(--teal, #0284c7) !important;
+}
+
+.cf-blog-read-more {
+  color: var(--teal, #0284c7) !important;
+  font-weight: 600 !important;
+}
+
+.cf-blog-card:hover {
+  transform: translateY(-6px) !important;
+  box-shadow: 0 12px 30px rgba(2, 132, 199, 0.14), 0 2px 8px rgba(0, 0, 0, 0.06) !important;
+}
+
+.cf-page-btn:hover:not(:disabled) {
+  background: var(--teal, #0284c7) !important;
+  border-color: var(--teal, #0284c7) !important;
+  color: #ffffff !important;
+}
+
+.cf-post-title {
+  color: #0b192c !important;
+}
+
+.cf-post-body h2 {
+  color: #0b192c !important;
+  border-left: 4px solid var(--teal, #0284c7);
+  padding-left: 14px;
+  margin-top: 36px !important;
+}
+
+
