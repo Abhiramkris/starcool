@@ -11,6 +11,8 @@ const slideData = [
     tag: "AC Service",
     desc: "Do not worry! Just Call Star Cool. Get your AC serviced by expert technicians.",
     price: "₹750",
+    video: "/videos/ac",
+    poster: "/videos/ac.jpg",
     img: "/images/ac.png",
     alt: "Home appliance technician servicing AC"
   },
@@ -20,6 +22,8 @@ const slideData = [
     tag: "Washing Machine",
     desc: "Washing Machine repair at Affordable, Professional & Reliable Service.",
     price: "₹750",
+    video: "/videos/washing_machine",
+    poster: "/videos/washing_machine.jpg",
     img: "/images/washing_machine.png",
     alt: "Appliance service in Kochi for washing machine"
   },
@@ -29,6 +33,8 @@ const slideData = [
     tag: "Refrigerator",
     desc: "Star Cool is here to fix all the problems relating to refrigerators.",
     price: "₹499",
+    video: "/videos/refrigerator",
+    poster: "/videos/refrigerator.jpg",
     img: "/images/refrigerator.png",
     alt: "Kochi appliance repair for refrigerator"
   },
@@ -38,6 +44,8 @@ const slideData = [
     tag: "TV Service",
     desc: "Dedicated and highly Technical Engineers who can perform Branded LED, LCD, HD, Plasma TV and OLED TV’s of any brand.",
     price: "₹599",
+    video: "/videos/tv",
+    poster: "/videos/tv.jpg",
     img: "/images/tv.png",
     alt: "Appliance diagnosis and repair for Branded TV"
   },
@@ -47,6 +55,8 @@ const slideData = [
     tag: "Microwave",
     desc: "It is the time for Microwave Oven repairs and services in Kochi from our professionals.",
     price: "₹350",
+    video: "/videos/microwave",
+    poster: "/videos/microwave.jpg",
     img: "/images/microwave.png",
     alt: "Fixing home appliances microwave"
   },
@@ -56,6 +66,8 @@ const slideData = [
     tag: "Freezer Service",
     desc: "We are the leading Trader of Deep Freezer Repair Service in Kochi.",
     price: "₹499",
+    video: "/videos/freezer",
+    poster: "/videos/freezer.jpg",
     img: "/images/freezer.png",
     alt: "Affordable deep freezer repair service"
   },
@@ -65,6 +77,8 @@ const slideData = [
     tag: "Ductable AC",
     desc: "Professional diagnostics, cleaning, and maintenance for Ductable Air Conditioning systems.",
     price: "₹599",
+    video: "/videos/ac",
+    poster: "/videos/ac.jpg",
     img: "/images/ac.png",
     alt: "Professional ductable ac service"
   },
@@ -74,6 +88,8 @@ const slideData = [
     tag: "Cassette AC",
     desc: "Expert servicing for ceiling-mounted Cassette ACs, ensuring optimal 360-degree cooling.",
     price: "₹499",
+    video: "/videos/ac",
+    poster: "/videos/ac.jpg",
     img: "/images/ac.png",
     alt: "Expert cassette ac service"
   }
@@ -333,14 +349,37 @@ export default function Carousel({ setSelectedService }) {
                 <div className="slide-card" style={{ cursor: "pointer" }}>
                   <Link href={serviceUrl} style={{ textDecoration: "none", color: "inherit", display: "block" }}>
                     <div className="slide-img-wrapper">
-                      <Image 
-                        src={slide.img} 
-                        alt={slide.alt} 
-                        width={340}
-                        height={220}
-                        priority={idx === 3}
-                        style={{ objectFit: "cover" }}
-                      />
+                      {slide.video ? (
+                        <video
+                          autoPlay
+                          loop
+                          muted
+                          playsInline
+                          preload="metadata"
+                          poster={slide.poster}
+                          aria-label={slide.alt}
+                        >
+                          <source src={`${slide.video}.webm`} type="video/webm" />
+                          <source src={`${slide.video}.mp4`} type="video/mp4" />
+                          <Image
+                            src={slide.img}
+                            alt={slide.alt}
+                            width={340}
+                            height={220}
+                            priority={idx === 3}
+                            style={{ objectFit: "cover" }}
+                          />
+                        </video>
+                      ) : (
+                        <Image 
+                          src={slide.img} 
+                          alt={slide.alt} 
+                          width={340}
+                          height={220}
+                          priority={idx === 3}
+                          style={{ objectFit: "cover" }}
+                        />
+                      )}
                       <div className="service-tag">{slide.tag}</div>
                     </div>
                     <div className="slide-content">
